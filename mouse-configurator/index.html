@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDV Mouse Configurator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>RDW</h1>
+            <p>mouse conf</p>
+        </div>
+
+        <div class="main">
+            <div class="mouse-area">
+                <div class="mouse-scheme">
+                    <div class="scheme-title">КНОПКИ МЫШИ</div>
+                    <svg viewBox="0 0 450 550" class="mouse-svg">
+                        <rect x="120" y="100" width="210" height="350" rx="50" fill="#1e1e2e" stroke="#3a3a4a" stroke-width="2"/>
+                        <rect x="128" y="115" width="85" height="70" rx="12" fill="#2a2a3a" stroke="#3a3a4a" stroke-width="2" class="mouse-btn" data-btn="left"/>
+                        <text x="170" y="155" text-anchor="middle" fill="#e94560" font-size="12" font-weight="bold">ЛКМ</text>
+                        <rect x="237" y="115" width="85" height="70" rx="12" fill="#2a2a3a" stroke="#3a3a4a" stroke-width="2" class="mouse-btn" data-btn="right"/>
+                        <text x="279" y="155" text-anchor="middle" fill="#aaa" font-size="12">ПКМ</text>
+                        <rect x="200" y="125" width="50" height="50" rx="25" fill="#3a3a4a" stroke="#555" stroke-width="2"/>
+                        <line x1="215" y1="130" x2="215" y2="170" stroke="#aaa" stroke-width="2"/>
+                        <line x1="235" y1="130" x2="235" y2="170" stroke="#aaa" stroke-width="2"/>
+                        <rect x="95" y="200" width="35" height="50" rx="10" fill="#2a2a3a" stroke="#3a3a4a" stroke-width="2" class="mouse-btn" data-btn="side1"/>
+                        <text x="112" y="230" text-anchor="middle" fill="#aaa" font-size="10">B1</text>
+                        <rect x="95" y="270" width="35" height="50" rx="10" fill="#2a2a3a" stroke="#3a3a4a" stroke-width="2" class="mouse-btn" data-btn="side2"/>
+                        <text x="112" y="300" text-anchor="middle" fill="#aaa" font-size="10">B2</text>
+                        <rect x="95" y="340" width="35" height="50" rx="10" fill="#2a2a3a" stroke="#3a3a4a" stroke-width="2" class="mouse-btn" data-btn="side3"/>
+                        <text x="112" y="370" text-anchor="middle" fill="#aaa" font-size="10">B3</text>
+                        <rect x="310" y="220" width="35" height="35" rx="8" fill="#e94560" stroke="#ff6b6b" stroke-width="2" class="mouse-btn" data-btn="dpi"/>
+                        <text x="327" y="243" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">DPI</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="settings-area">
+                <div class="status-block">
+                    <div class="status-card">
+                        <div class="status-label">РЕЖИМ</div>
+                        <div class="status-value" id="modeText">USB проводной</div>
+                        <button id="modeBtn" class="mode-switch">Переключить</button>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-label">БАТАРЕЯ</div>
+                        <div class="status-value" id="batteryText">95%</div>
+                        <div class="battery-line"><div class="battery-fill" id="batteryFill" style="width:95%"></div></div>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-label">ТЕКУЩИЙ DPI</div>
+                        <div class="status-value" id="currentDPIshow">600</div>
+                    </div>
+                </div>
+
+                <div class="selected-block">
+                    <div class="selected-title">ВЫБРАНА КНОПКА</div>
+                    <div class="selected-name" id="selectedName">—</div>
+                    <div class="selected-action" id="selectedAction">—</div>
+                </div>
+
+                <div class="actions-block">
+                    <div class="actions-title">ГОРЯЧИЕ КЛАВИШИ</div>
+                    <div class="actions-grid" id="actionsGrid">
+                        <button data-action="Копировать[Ctrl+C]">Копировать</button>
+                        <button data-action="Вставить[Ctrl+V]">Вставить</button>
+                        <button data-action="Вырезать[Ctrl+X]">Вырезать</button>
+                        <button data-action="Отменить[Ctrl+Z]">↩Отменить</button>
+                        <button data-action="Повторить[Ctrl+Y]">↪Повторить</button>
+                        <button data-action="Сохранить[Ctrl+S]">Сохранить</button>
+                        <button data-action="Открыть[Ctrl+O]">Открыть</button>
+                        <button data-action="Печать[Ctrl+P]">Печать</button>
+                        <button data-action="Найти[Ctrl+F]">Найти</button>
+                        <button data-action="Выбрать все[Ctrl+A]">Выбрать все</button>
+                    </div>
+                </div>
+
+                <div class="macro-block">
+                    <div class="macro-title">МАКРОС (БОКОВАЯ КНОПКА B3)</div>
+                    <div class="macro-display" id="macroDisplay">Макрос не записан</div>
+                    <div class="macro-keys" id="macroKeys">[ пусто ]</div>
+                    <button id="recordMacro" class="macro-btn">Записать макрос</button>
+                    <button id="clearMacro" class="macro-clear">Очистить</button>
+                </div>
+
+                <div class="dpi-block">
+                    <div class="dpi-title">НАСТРОЙКА DPI</div>
+                    <div class="dpi-inputs">
+                        <div><label>Режим 1</label><input type="number" id="dpi1" value="600" step="100" min="200" max="10000"></div>
+                        <div><label>Режим 2</label><input type="number" id="dpi2" value="1400" step="100" min="200" max="10000"></div>
+                        <div><label>Режим 3</label><input type="number" id="dpi3" value="1600" step="100" min="200" max="10000"></div>
+                    </div>
+                    <button id="switchDpi" class="dpi-switch">Переключить режим (1→2→3)</button>
+                </div>
+
+                <div class="save-block">
+                    <button id="saveBtn" class="save-all">Сохранить все настройки</button>
+                    <button id="resetBtn" class="reset-all">Сброс к заводским</button>
+                </div>
+
+                <div class="message-area" id="messageArea">Нажмите на кнопку мыши</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
